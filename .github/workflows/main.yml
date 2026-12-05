@@ -83,6 +83,8 @@ jobs:
           sed -i '1i #include <Geode/binding/CharacterColorDelegate.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CharacterColorPage.cpp"
           # ColorAction accesses CAState fields, so it needs the complete generated class definition.
           sed -i '1i #include <Geode/binding/CAState.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/ColorAction.cpp"
+          # ColorSelectPopup accesses EffectGameObject members and casts CCObject pointers to it.
+          sed -i '1i #include <Geode/binding/EffectGameObject.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/ColorSelectPopup.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Install pinned LLVM 23.1.6
