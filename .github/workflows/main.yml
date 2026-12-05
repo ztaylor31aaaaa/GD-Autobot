@@ -88,6 +88,8 @@ jobs:
           # CreateParticlePopup casts page-button CCObject pointers to CCMenuItemSpriteExtra,
           # so its translation unit needs the complete class definition for the inheritance cast.
           sed -i '1i #include <Geode/binding/CCMenuItemSpriteExtra.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CreateParticlePopup.cpp"
+          # DailyLevelPage accesses DailyLevelNode members, so it needs the complete class definition.
+          sed -i '1i #include <Geode/binding/DailyLevelNode.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/DailyLevelPage.cpp"
           # DailyLevelPage accesses DailyLevelNode members, requiring its complete class definition.
           sed -i '1i #include <Geode/binding/DailyLevelNode.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/DailyLevelPage.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
