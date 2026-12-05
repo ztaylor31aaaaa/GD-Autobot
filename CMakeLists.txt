@@ -13,8 +13,13 @@ set(GEODE_DISABLE_PRECOMPILED_HEADERS ON CACHE BOOL "Disable precompiled headers
 set(GEODE_UNITY_BUILD OFF CACHE BOOL "Disable unity builds" FORCE)
 # Disable Geode CLI calls (we don't have CLI installed)
 set(GEODE_DISABLE_CLI_CALLS ON CACHE BOOL "Disable Geode CLI calls" FORCE)
-set(GEODE_SDK_PATH "C:/Users/ztaylor31/AppData/Local/Temp/sha8.3.26/fcc/gd-autobot/geode-sdk" CACHE PATH "Path to Geode SDK")
-add_subdirectory(${GEODE_SDK_PATH} ${CMAKE_BINARY_DIR}/geode-sdk)
+# Resolve the SDK relative to this repository so this works on GitHub Actions
+# as well as on the local development machine.
+set(GEODE_SDK_PATH "${CMAKE_CURRENT_SOURCE_DIR}/geode-sdk" CACHE PATH "Path to Geode SDK" FORCE)
+if(NOT EXISTS "${GEODE_SDK_PATH}/CMakeLists.txt")
+    message(FATAL_ERROR "Geode SDK was not checked out at ${GEODE_SDK_PATH}. Initialise the geode-sdk submodule before configuring.")
+endif()
+add_subdirectory("${GEODE_SDK_PATH}" "${CMAKE_BINARY_DIR}/geode-sdk")
 
 # Force-include cocos2d mapping header for GeodeBindings to provide full type definitions
 # The mapping header cocos2d.hpp includes the main cocos2d.h which includes all cocos2d types
@@ -79,7 +84,7 @@ if(MSVC)
     # Explicitly set C++23 for MSVC (required by Geode SDK)
     # /MP enables parallel compilation (separate processes) to avoid batch compilation namespace leaks
     # Removed /WX (warnings as errors) because Geode SDK headers generate warnings
-    target_compile_options(gd-autobot PRIVATE /W4 /permissive- /FS /MP /std:c++23 /FI"C:/Users/ztaylor31/AppData/Local/Temp/sha8.3.26/fcc/gd-autobot/src/prefix.hpp" /Y-)
+    target_compile_options(gd-autobot PRIVATE /W4 /permissive- /FS /MP /std:c++23 "/FI${CMAKE_CURRENT_SOURCE_DIR}/src/prefix.hpp" /Y-)
 else()
     target_compile_options(gd-autobot PRIVATE -Wall -Wextra -Wpedantic -Werror -std=c++23)
 endif()
