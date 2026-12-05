@@ -93,10 +93,10 @@ jobs:
           if ($process.ExitCode -notin @(0, 3010)) {
             throw "LLVM installer failed with exit code $($process.ExitCode)."
           }
-          $env:PATH = "C:\\Program Files\\LLVM\\bin;$env:PATH"
-          "C:\\Program Files\\LLVM\\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          $env:PATH = "C:\Program Files\LLVM\bin;$env:PATH"
+          "C:\Program Files\LLVM\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
           clang++ --version
-          if ((clang++ --version | Select-Object -First 1) -notmatch "23\\.") {
+          if ((clang++ --version | Select-Object -First 1) -notmatch "23\.") {
             throw "Expected Clang 23 after installation."
           }
 
