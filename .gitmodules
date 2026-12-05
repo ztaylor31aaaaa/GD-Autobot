@@ -1,0 +1,2 @@
+[submodule "geode-sdk"]
+	url = https://github.com/geode-sdk/geode.git
