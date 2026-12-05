@@ -27,9 +27,9 @@ if(MSVC)
     target_compile_options(GeodeBindings PRIVATE /FI"Geode/mapping/cocos2d.hpp")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # GitHub Actions uses clang++ with GNU-style arguments, not clang-cl.
-    # Force-include the complete cocos2d declarations for generated bindings.
+    # Geode 6.1 stores the complete Cocos2d umbrella header here.
     target_compile_options(GeodeBindings PRIVATE
-        -include "${GEODE_SDK_PATH}/loader/include/Geode/mapping/cocos2d.hpp"
+        -include "${GEODE_SDK_PATH}/loader/include/Geode/cocos/include/cocos2d.h"
     )
 endif()
 
