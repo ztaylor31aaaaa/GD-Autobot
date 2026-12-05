@@ -20,6 +20,16 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Initialise and verify Geode SDK
+        shell: pwsh
+        run: |
+          git submodule update --init --recursive
+          if (!(Test-Path "./geode-sdk/CMakeLists.txt")) {
+            throw "Geode SDK is missing. Check the geode-sdk submodule URL and commit."
+          }
+          Write-Host "Geode SDK checkout verified."
+          git -C geode-sdk rev-parse HEAD
+
       - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
