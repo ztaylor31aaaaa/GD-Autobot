@@ -77,6 +77,8 @@ jobs:
           # the full class declaration rather than only the generated forward declaration.
           sed -i '1i #include <Geode/binding/AchievementBar.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/AchievementNotifier.cpp"
           sed -i '1i #include <Geode/binding/CCMenuItemSpriteExtra.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CCMenuItemToggler.cpp"
+          # CCTextInputNode calls methods on CCTextInputMenu, so include its full class definition.
+          sed -i '1i #include <Geode/binding/CCTextInputMenu.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CCTextInputNode.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Build Geode mod
