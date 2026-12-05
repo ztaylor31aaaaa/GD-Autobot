@@ -97,7 +97,7 @@ jobs:
           sed -i '1i #include <Geode/binding/DrawGridLayer.hpp>\n#include <Geode/binding/LocalLevelManager.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/EditorPauseLayer.cpp"
           # EditorUI uses GameObject and EffectGameObject members and CCScale9Sprite APIs;
           # include complete definitions so generated casts and member accesses compile.
-          sed -i '1i #include <Geode/binding/GameObject.hpp>\n#include <Geode/binding/EffectGameObject.hpp>\n#include <Geode/cocos/extensions/CCScale9Sprite/CCScale9Sprite.h>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/EditorUI.cpp"
+          sed -i '1i #include <Geode/binding/GameObject.hpp>\n#include <Geode/binding/EffectGameObject.hpp>\n#include <Geode/cocos/extensions/GUI/CCControlExtension/CCScale9Sprite.h>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/EditorUI.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Install pinned LLVM 23.1.6
