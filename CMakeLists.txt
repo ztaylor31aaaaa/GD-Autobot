@@ -25,6 +25,12 @@ add_subdirectory("${GEODE_SDK_PATH}" "${CMAKE_BINARY_DIR}/geode-sdk")
 # The mapping header cocos2d.hpp includes the main cocos2d.h which includes all cocos2d types
 if(MSVC)
     target_compile_options(GeodeBindings PRIVATE /FI"Geode/mapping/cocos2d.hpp")
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    # GitHub Actions uses clang++ with GNU-style arguments, not clang-cl.
+    # Force-include the complete cocos2d declarations for generated bindings.
+    target_compile_options(GeodeBindings PRIVATE
+        -include "${GEODE_SDK_PATH}/loader/include/Geode/mapping/cocos2d.hpp"
+    )
 endif()
 
 # Mod target
