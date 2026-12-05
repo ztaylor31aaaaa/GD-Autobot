@@ -1,4 +1,3 @@
-
 name: Build GD Autobot
 
 on:
@@ -43,6 +42,11 @@ jobs:
           # The CLI requires at least one profile even when only downloading SDK binaries.
           # A CI-only placeholder profile is sufficient; no Geometry Dash install is needed.
           geode profile add "$RUNNER_TEMP" --name "GitHub Actions" win
+
+          # The SDK submodule may already contain binaries for this version.
+          # Clear only this version's binary folder so ZIP extraction cannot prompt
+          # about overwriting existing files in the non-interactive CI runner.
+          rm -rf "$GEODE_SDK/bin/6.1.0"
 
           geode sdk install-binaries --platform win --version 6.1.0
           if [ ! -f "$GEODE_SDK/bin/6.1.0/Geode.lib" ]; then
