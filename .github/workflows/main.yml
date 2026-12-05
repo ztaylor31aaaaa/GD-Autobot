@@ -83,6 +83,23 @@ jobs:
           sed -i '1i #include <Geode/binding/CharacterColorDelegate.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CharacterColorPage.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
+      - name: Install pinned LLVM 23.1.6
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP "LLVM-23.1.6-win64.msi"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/LLVM-23.1.6-win64.msi"
+          Invoke-WebRequest -Uri $url -OutFile $installer
+          $process = Start-Process msiexec.exe -ArgumentList @("/i", $installer, "/qn", "/norestart") -Wait -PassThru
+          if ($process.ExitCode -notin @(0, 3010)) {
+            throw "LLVM installer failed with exit code $($process.ExitCode)."
+          }
+          $env:PATH = "C:\\Program Files\\LLVM\\bin;$env:PATH"
+          "C:\\Program Files\\LLVM\\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          clang++ --version
+          if ((clang++ --version | Select-Object -First 1) -notmatch "23\\.") {
+            throw "Expected Clang 23 after installation."
+          }
+
       - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
