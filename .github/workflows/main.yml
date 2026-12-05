@@ -30,6 +30,23 @@ jobs:
           Write-Host "Geode SDK checkout verified."
           git -C geode-sdk rev-parse HEAD
 
+      - name: Setup Geode CLI
+        uses: geode-sdk/cli/.github/actions/setup@main
+        with:
+          version: latest
+
+      - name: Install Windows loader binary into custom SDK
+        shell: bash
+        run: |
+          export GEODE_SDK="$GITHUB_WORKSPACE/geode-sdk"
+          geode sdk install-binaries --platform win --version 6.1.0
+          if [ ! -f "$GEODE_SDK/bin/6.1.0/Geode.lib" ]; then
+            echo "Geode.lib was not installed into the custom SDK."
+            find "$GEODE_SDK/bin" -maxdepth 3 -type f
+            exit 1
+          fi
+          echo "Windows loader binary found in the custom SDK."
+
       - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
