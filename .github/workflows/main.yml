@@ -85,6 +85,8 @@ jobs:
           sed -i '1i #include <Geode/binding/CAState.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/ColorAction.cpp"
           # ColorSelectPopup accesses EffectGameObject members and casts CCObject pointers to it.
           sed -i '1i #include <Geode/binding/EffectGameObject.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/ColorSelectPopup.cpp"
+          # DynamicObjectAction accesses EffectGameObject fields, so it needs the complete class definition.
+          sed -i '1i #include <Geode/binding/EffectGameObject.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/DynamicObjectAction.cpp"
           # CreateParticlePopup casts page-button CCObject pointers to CCMenuItemSpriteExtra,
           # so its translation unit needs the complete class definition for the inheritance cast.
           sed -i '1i #include <Geode/binding/CCMenuItemSpriteExtra.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CreateParticlePopup.cpp"
