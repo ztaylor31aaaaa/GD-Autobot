@@ -92,8 +92,9 @@ jobs:
           sed -i '1i #include <Geode/binding/CCMenuItemSpriteExtra.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CreateParticlePopup.cpp"
           # DailyLevelPage accesses DailyLevelNode members, so it needs the complete class definition.
           sed -i '1i #include <Geode/binding/DailyLevelNode.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/DailyLevelPage.cpp"
-          # DailyLevelPage accesses DailyLevelNode members, requiring its complete class definition.
-          sed -i '1i #include <Geode/binding/DailyLevelNode.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/DailyLevelPage.cpp"
+          # EditorPauseLayer calls DrawGridLayer methods and LocalLevelManager::sharedState(),
+          # so both generated class definitions must be included in this translation unit.
+          sed -i '1i #include <Geode/binding/DrawGridLayer.hpp>\n#include <Geode/binding/LocalLevelManager.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/EditorPauseLayer.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Install pinned LLVM 23.1.6
