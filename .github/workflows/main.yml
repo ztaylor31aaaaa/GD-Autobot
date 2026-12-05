@@ -39,6 +39,11 @@ jobs:
         shell: bash
         run: |
           export GEODE_SDK="$GITHUB_WORKSPACE/geode-sdk"
+
+          # The CLI requires at least one profile even when only downloading SDK binaries.
+          # A CI-only placeholder profile is sufficient; no Geometry Dash install is needed.
+          geode profile add "$RUNNER_TEMP" --name "GitHub Actions" --platform win
+
           geode sdk install-binaries --platform win --version 6.1.0
           if [ ! -f "$GEODE_SDK/bin/6.1.0/Geode.lib" ]; then
             echo "Geode.lib was not installed into the custom SDK."
