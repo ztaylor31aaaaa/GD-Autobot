@@ -69,6 +69,15 @@ jobs:
           fi
           echo "Windows loader binary found in the custom SDK."
 
+      - name: Prepare patched Geode bindings
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/geode-sdk/bindings.git "$RUNNER_TEMP/geode-bindings"
+          # AchievementNotifier.cpp calls AchievementBar methods, so it needs
+          # the full class declaration rather than only the generated forward declaration.
+          sed -i '1i #include <Geode/binding/AchievementBar.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/AchievementNotifier.cpp"
+          echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
+
       - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
