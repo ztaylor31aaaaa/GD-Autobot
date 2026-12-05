@@ -29,10 +29,25 @@ jobs:
           Write-Host "Geode SDK checkout verified."
           git -C geode-sdk rev-parse HEAD
 
-      - name: Setup Geode CLI
-        uses: geode-sdk/cli/.github/actions/setup@main
+      # Install our CLI copy in a separate folder. build-geode-mod installs
+      # another copy into my-epic-geode-cli, so these must not share a path.
+      - name: Download Geode CLI for custom SDK setup
+        uses: robinraju/release-downloader@v1.13
         with:
-          version: latest
+          repository: geode-sdk/cli
+          latest: true
+          fileName: '*-win.zip'
+          tarBall: false
+          zipBall: false
+          out-file-path: cli-download
+          extract: false
+
+      - name: Extract Geode CLI
+        shell: bash
+        run: |
+          mkdir -p cli-bin
+          7z x "cli-download/*-win.zip" -ocli-bin -y
+          echo "$GITHUB_WORKSPACE/cli-bin" >> "$GITHUB_PATH"
 
       - name: Install Windows loader binary into custom SDK
         shell: bash
@@ -43,9 +58,7 @@ jobs:
           # A CI-only placeholder profile is sufficient; no Geometry Dash install is needed.
           geode profile add "$RUNNER_TEMP" --name "GitHub Actions" win
 
-          # The SDK submodule may already contain binaries for this version.
-          # Clear only this version's binary folder so ZIP extraction cannot prompt
-          # about overwriting existing files in the non-interactive CI runner.
+          # Clear this version's binary folder so ZIP extraction cannot prompt.
           rm -rf "$GEODE_SDK/bin/6.1.0"
 
           geode sdk install-binaries --platform win --version 6.1.0
