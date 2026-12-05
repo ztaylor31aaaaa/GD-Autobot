@@ -1,0 +1,154 @@
+{
+  "geode": "6.1.0",
+  "version": "1.0.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "ztaylor31.gd-autobot",
+  "name": "GD Autonomous Bot",
+  "developer": "ztaylor31",
+  "description": "Autonomous Geometry Dash bot with level analysis, physics simulation, pathfinding, and automated gameplay",
+  "repository": "https://github.com/ztaylor31/gd-autobot",
+  "links": {
+    "source": "https://github.com/ztaylor31/gd-autobot",
+    "homepage": "https://github.com/ztaylor31/gd-autobot"
+  },
+  "issues": {
+    "url": "https://github.com/ztaylor31/gd-autobot/issues"
+  },
+  "dependencies": {},
+  "incompatibilities": {},
+  "settings": {
+    "enabled": {
+      "name": "Enable Bot",
+      "description": "Enable the autonomous bot",
+      "type": "bool",
+      "default": false
+    },
+    "mode": {
+      "name": "Bot Mode",
+      "description": "Operating mode for the bot",
+      "type": "string",
+      "default": "auto",
+      "options": [
+        { "label": "Auto (Analyze & Solve)", "value": "auto" },
+        { "label": "Manual (Follow Route)", "value": "manual" },
+        { "label": "Learn (Record Inputs)", "value": "learn" },
+        { "label": "Replay (Play Recording)", "value": "replay" }
+      ]
+    },
+    "search-algorithm": {
+      "name": "Search Algorithm",
+      "description": "Pathfinding algorithm to use",
+      "type": "string",
+      "default": "layer-dp",
+      "options": [
+        { "label": "Layer DP (Default)", "value": "layer-dp" },
+        { "label": "Beam Search", "value": "beam" },
+        { "label": "Hybrid (DP + Beam)", "value": "hybrid" }
+      ]
+    },
+    "difficulty-weight-clicks": {
+      "name": "Click Weight",
+      "description": "Weight for click count in difficulty scoring",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    "difficulty-weight-timing": {
+      "name": "Timing Window Weight",
+      "description": "Weight for timing tolerance in difficulty scoring",
+      "type": "float",
+      "default": 1.5,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    "difficulty-weight-precision": {
+      "name": "Precision Weight",
+      "description": "Weight for precision requirements in difficulty scoring",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    "difficulty-weight-risk": {
+      "name": "Risk Weight",
+      "description": "Weight for death risk in difficulty scoring",
+      "type": "float",
+      "default": 2.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    "difficulty-weight-consistency": {
+      "name": "Consistency Weight",
+      "description": "Weight for route consistency in difficulty scoring",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    "max-search-time": {
+      "name": "Max Search Time (ms)",
+      "description": "Maximum time to spend searching per decision",
+      "type": "int",
+      "default": 5000,
+      "min": 100,
+      "max": 60000,
+      "step": 100
+    },
+    "show-trajectory": {
+      "name": "Show Trajectory",
+      "description": "Display predicted trajectory during gameplay",
+      "type": "bool",
+      "default": true
+    },
+    "show-click-windows": {
+      "name": "Show Click Windows",
+      "description": "Display click timing windows on trajectory",
+      "type": "bool",
+      "default": true
+    },
+    "show-difficulty": {
+      "name": "Show Difficulty Metrics",
+      "description": "Display route difficulty metrics in UI",
+      "type": "bool",
+      "default": true
+    },
+    "recovery-enabled": {
+      "name": "Auto Recovery",
+      "description": "Automatically recalculate route on death",
+      "type": "bool",
+      "default": true
+    },
+    "max-recoveries": {
+      "name": "Max Recoveries",
+      "description": "Maximum number of recovery attempts per level",
+      "type": "int",
+      "default": 5,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    }
+  },
+  "resources": {
+    "files": [
+      "resources/icon.png"
+    ]
+  },
+  "tags": [
+    "gameplay",
+    "utility",
+    "cheat",
+    "automation"
+  ],
+  "early-load": false
+}

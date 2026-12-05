@@ -1,0 +1,11 @@
+build/
+out/
+.vs/
+.cache/
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.pdb
+*.ilk
+*.log
+.vscode/
