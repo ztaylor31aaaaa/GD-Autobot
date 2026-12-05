@@ -79,6 +79,8 @@ jobs:
           sed -i '1i #include <Geode/binding/CCMenuItemSpriteExtra.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CCMenuItemToggler.cpp"
           # CCTextInputNode calls methods on CCTextInputMenu, so include its full class definition.
           sed -i '1i #include <Geode/binding/CCTextInputMenu.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CCTextInputNode.cpp"
+          # CharacterColorPage calls CharacterColorDelegate methods, requiring its full definition.
+          sed -i '1i #include <Geode/binding/CharacterColorDelegate.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/CharacterColorPage.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Build Geode mod
