@@ -103,6 +103,10 @@ jobs:
           # EnterEffectInstance stores EnterEffectAnimValue by value in std::map,
           # so the complete generated class definition must be visible here.
           sed -i '1i #include <Geode/binding/EnterEffectAnimValue.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/EnterEffectInstance.cpp"
+          # GJEffectManager calls TriggerEffectDelegate methods and accesses GameObject fields.
+          sed -i '1i #include <Geode/binding/TriggerEffectDelegate.hpp>\n#include <Geode/binding/GameObject.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/GJEffectManager.cpp"
+          # GJGameLoadingLayer calls retain() on GJGameLevel, requiring its full class definition.
+          sed -i '1i #include <Geode/binding/GJGameLevel.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/GJGameLoadingLayer.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Install pinned LLVM 23.1.6
