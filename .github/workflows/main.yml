@@ -109,6 +109,8 @@ jobs:
           sed -i '1i #include <Geode/binding/GJGameLevel.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/GJGameLoadingLayer.cpp"
           # GJKeybindManager uses std::unordered_set directly, so include its standard header.
           sed -i '1i #include <unordered_set>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/GJKeybindManager.cpp"
+          # GJMultiplayerManager calls methods on both delegate interfaces, so include their full definitions.
+          sed -i '1i #include <Geode/binding/UploadActionDelegate.hpp>\n#include <Geode/binding/GJMPDelegate.hpp>' "$RUNNER_TEMP/geode-bindings/bindings/2.2091/inline/GJMultiplayerManager.cpp"
           echo "GEODE_BINDINGS_REPO_PATH=$RUNNER_TEMP/geode-bindings" >> "$GITHUB_ENV"
 
       - name: Install pinned LLVM 23.1.6
